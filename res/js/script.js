@@ -79,8 +79,9 @@ function setupCountdown(liId, endDateStr) {
 
 document.addEventListener("DOMContentLoaded", function () {
   setupCountdown(5601, "2026-01-31T00:00:00"); // index_chn.html (unused)
+  setupCountdown(5603, "2026-01-31T00:00:00"); // probability
 
-  setupCountdown(6000, "2026-07-29T12:30:00"); // maintenance.htm
+  setupCountdown(6000, "2026-11-10T15:00:00"); // maintenance.htm
   setupCountdown(6001, "2026-05-13T15:30:00"); // temp-maintenance.htm
 
   setupCountdown(6002, "2026-01-31T23:59:59"); // news.htm

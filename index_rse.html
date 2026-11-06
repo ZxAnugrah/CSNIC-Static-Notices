@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="inface-web-auth" content="cso-rse.my.id" />
+    <meta name="inface-gid" content="2507" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://i.ibb.co/MqGKypR/og-images.jpg" />
+    <meta name="description" content="Counter-Strike Online: Re-Server Edition is a private server based from Counter-Strike Nexon games. Join us for the latest news, updates, and events!" />
+    <meta name="author" content="[RSE]Zane" />
+    <title>Counter-Strike Online: Re-Server Edition - Information</title>
+    <link rel="stylesheet" href="./res/css/bootstrap.min.css" />
+    <link rel="icon" href="./res/img/csn-logo.png" />
+    <link rel="stylesheet" href="./res/css/style.css" />
+    <link rel="stylesheet" href="./res/css/layout.css" />
+
+    <script src="./res/js/games/ps_rse/adjustment-loader.js"></script>
+    <style data-styled="active" data-styled-version="5.3.11"></style>
+  </head>
+
+  <body>
+    <div id="wrap" class="board-view authority-admin">
+      <!-- header -->
+      <div id="header">
+        <div class="game-title key-color-bg" id="header-2">
+          <a href="https://forum.nexon.com/csnexon/main" title="Counter-Strike Nexon Official Forum" class="logo-csn">
+            <img src="https://cso-rse.my.id/assets/img/perlogoan/logo-csorse.png" style="width: 250px; padding: 8px; margin: 30px" />
+          </a>
+          <a class="btn-play" href="steam://rungameid/273110" title="Already installed? Play now!">Play</a>
+          <button class="btn-darkmode" onclick="dark_mode_theme()" id="changetheme">
+            <img src="./res/img/icon/ico-theme.png" alt="change-theme" style="width: 20px" />
+          </button>
+        </div>
+        <!-- <button id="sidebarToggle" class="sidebar-toggle" aria-label="Open menu">&#9776;</button> -->
+        <button id="sidebarToggle" class="sidebar-toggle" aria-label="Open menu"><span id="sidebarToggleIcon">&#9776;</span></button>
+      </div>
+
+      <!-- //header -->
+      <div id="container">
+        <div id="gnb">
+          <div class="inner">
+            <ul class="menu">
+              <li data-board-id="5000" data-board-type="LINK">
+                <a href="https://discord.gg/bte-rse" target="_blank" title="Join to Counter-Strike Online: Re-Server Edition Discord Server now!">
+                  <div class="icon-box">
+                    <i class="icon-img"><img src="./res/img/icon/ico-discord.png" alt="" /></i>
+                    <span class="tit">CSO:RSE Discord Server</span>
+                  </div>
+                </a>
+              </li>
+            </ul>
+            <ul class="menu">
+              <li data-board-id="5001" data-board-type="LINK">
+                <a href="https://cso-rse.my.id" target="_blank" title="Counter-Strike Online: Re-Server Edition Official Site.">
+                  <div class="icon-box">
+                    <i class="icon-img"><img src="./res/img/icon/csn-icon.jpg" alt="" /></i>
+                    <span class="tit">CSO:RSE Official Site</span>
+                  </div>
+                </a>
+              </li>
+            </ul>
+
+            <hr style="margin: 15px 15px" />
+            <ul class="menu">
+              <li data-board-id="5601" data-board-type="LINK">
+                <a href="index_chn.html" title="Check recent update of Counter-Strike Online China!">
+                  <div class="icon-box">
+                    <i class="icon-img"><img src="./res/img/icon/cso-icon.png" alt="" /></i>
+                    <span class="tit">Patch Note (China)</span>
+                  </div>
+                </a>
+              </li>
+            </ul>
+
+            <ul class="menu">
+              <li data-board-id="5602" data-board-type="LINK">
+                <a href="https://cso.fandom.com/wiki/" target="_blank" title="Counter-Strike Online Wiki">
+                  <div class="icon-box">
+                    <i class="icon-img"><img src="./res/img/icon/csn-icon.jpg" alt="" /></i>
+                    <span class="tit">CSO Wiki</span>
+                  </div>
+                </a>
+              </li>
+              <li data-board-id="5603" data-board-type="LINK">
+                <a onclick="openModal('/pages/drop-rates.htm')" href="javascript:void(0)">
+                  <div class="icon-box">
+                    <i class="icon-img"><img src="./res/img/icon/cso-icon.png" alt="" /></i>
+                    <span class="tit">Probabilitas (Drop Rates)</span>
+                  </div>
+                </a>
+              </li>
+            </ul>
+
+            <hr style="margin: 15px 15px" />
+            <ul class="menu">
+              <li data-board-id="6000" data-board-type="LINK" style="background-color: #1b7512">
+                <a onclick="openModal('/pages/maintenance.htm')" href="javascript:void(0)">
+                  <div class="icon-box">
+                    <i class="icon-img"><img src="./res/img/icon/ico-maintenance.png" alt="" /></i>
+                    <span class="tit" style="color: white">Regular Maintenance</span>
+                  </div>
+                </a>
+              </li>
+              <li data-board-id="6001" data-board-type="LINK" style="background-color: #8b0000">
+                <a onclick="openModal('/pages/temp-maintenance.htm')" href="javascript:void(0)">
+                  <div class="icon-box">
+                    <i class="icon-img"><img src="../res/img/icon/ico-temp-maintenance.png" alt="" /></i>
+                    <span class="tit" style="color: white" title="Temporary Maintenance">Temp. Maintenance</span>
+                  </div>
+                </a>
+              </li>
+              <li data-board-id="6002" data-board-type="LINK" style="background-color: #1e4eec">
+                <a onclick="openModal('/pages/news.htm')" href="javascript:void(0)">
+                  <div class="icon-box">
+                    <i class="icon-img"><img src="../res/img/icon/ico-news.png" alt="" /></i>
+                    <span class="tit" style="color: white">News</span>
+                  </div>
+                </a>
+              </li>
+              <!-- TEMPORARY CLEAR CACHE BUTTON (DELETE LATER) -->
+              <li data-board-id="9999" data-board-type="LINK" style="background-color: #ff4444; margin-top: 10px">
+                <a onclick="clearAllCache()" href="javascript:void(0)" style="cursor: pointer">
+                  <div class="icon-box">
+                    <i class="icon-img" style="font-style: normal">🗑️</i>
+                    <span class="tit" style="color: white">Clear Cache (Temp)</span>
+                  </div>
+                </a>
+              </li>
+              <!-- <li data-board-id="9000">
+                <a href="https://youtube.com/@Ritsukazed" target="_blank">
+                  <div class="icon-box">
+                    <i class="icon-img"> <img src="https://www.iconpacks.net/icons/2/free-youtube-logo-icon-2431-thumb.png" alt="" /></i>
+                  </div>
+                  <span class="tit">Ritsukazed</span>
+                </a>
+              </li> -->
+            </ul>
+          </div>
+        </div>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <!-- //gnb -->
+
+        <!-- contents -->
+        <div id="contents">
+          <div class="bread-crumb">
+            <div class="inner"></div>
+          </div>
+
+          <div class="box section-top">
+            <div class="title-box">
+              <h3>Announcement</h3>
+              <div class="profile-img"></div>
+              <dl class="article-info">
+                <dd class="writer">Counter Strike Online: Re-Server Edition</dd>
+                <dd>
+                  <span class="date">Terakhir update: 06 November 2026</span>
+                </dd>
+              </dl>
+            </div>
+
+            <button class="btn-darkmode-floating" onclick="dark_mode_theme()" id="changetheme-floating" title="Change theme">
+              <img src="./res/img/icon/ico-theme.png" alt="change-theme" style="width: 20px" />
+            </button>
+            <button onclick="topFunction()" id="scrollToTop" title="Go to top">&uarr;</button>
+
+            <div class="view-box">
+              <div class="txt note-editor">
+                <div class="contents-box">
+                  <p style="text-align: justify; margin-bottom: 11px">
+                    <img src="./res/img/en-announcement.png" />
+                  </p>
+
+                  <hr class="bold" />
+
+                  <!-- 10 Juni 2026 -->
+                  <p style="text-align: justify; margin-bottom: 11px; margin-top: 15px" id="15-April">
+                    <span style="font-size: 14pt">HEADER-CONTENT</span>
+                  </p>
+                  <p style="text-align: justify; margin-bottom: 11px">
+                    <span lang="EN-US" style="font-size: 11pt">
+                      <span style="line-height: 107%">
+                        <div id="adjustment-section-2026-11-06"></div>
+                        <!-- Adjustment will be dynamically inserted here -->
+                      </span>
+                    </span>
+                  </p>
+
+                  <hr class="bold" />
+                </div>
+              </div>
+            </div>
+            <div class="reply-box">
+              <div class="filter-box"></div>
+            </div>
+          </div>
+        </div>
+        <div class="banner-box"></div>
+      </div>
+    </div>
+
+    <div id="footer">
+      <div class="logo-nexon">
+        <span>2026</span>
+      </div>
+    </div>
+
+    <div id="popupModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <iframe id="popupIframe" src="" class="iframe-content" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <script src="./res/js/script.js"></script>
+    <!-- <script src="./res/js/games/273110/counterstrikenexon.js"></script> -->
+  </body>
+  <script>
+    let mybutton = document.getElementById("scrollToTop");
+    let themeButton = document.getElementById("changetheme-floating");
+    window.onscroll = function () {
+      scrollFunction();
+    };
+
+    function scrollFunction() {
+      if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+        mybutton.style.display = "block";
+        if (themeButton) themeButton.style.display = "block";
+      } else {
+        mybutton.style.display = "none";
+        if (themeButton) themeButton.style.display = "none";
+      }
+    }
+    function topFunction() {
+      document.body.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+    }
+  </script>
+  <script>
+    const sidebarToggle = document.getElementById("sidebarToggle");
+    const sidebarToggleIcon = document.getElementById("sidebarToggleIcon");
+    const gnb = document.getElementById("gnb");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+    sidebarToggle.onclick = function () {
+      const isOpen = gnb.classList.contains("open");
+      if (isOpen) {
+        gnb.classList.remove("open");
+        document.body.classList.remove("sidebar-open");
+        sidebarOverlay.classList.remove("active");
+        sidebarToggleIcon.innerHTML = "&#9776;"; // Hamburger
+      } else {
+        gnb.classList.add("open");
+        document.body.classList.add("sidebar-open");
+        sidebarOverlay.classList.add("active");
+        sidebarToggleIcon.innerHTML = "&times;"; // Cross
+      }
+    };
+
+    function closeSidebar() {
+      gnb.classList.remove("open");
+      document.body.classList.remove("sidebar-open");
+      sidebarOverlay.classList.remove("active");
+      sidebarToggleIcon.innerHTML = "&#9776;";
+    }
+    document.querySelectorAll("#gnb .menu a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.innerWidth <= 900) closeSidebar();
+      });
+    });
+
+    function setSidebarToggleVisible(visible) {
+      const sidebarToggle = document.getElementById("sidebarToggle");
+      if (sidebarToggle) {
+        sidebarToggle.style.display = visible ? "flex" : "none";
+      }
+    }
+  </script>
+  <script>
+    // TEMPORARY FUNCTION TO CLEAR ALL CACHES (DELETE LATER)
+    function clearAllCache() {
+      if (confirm("⚠️ Clear all caches?\n\nThis will:\n• Clear localStorage\n• Clear sessionStorage\n• Reload the page\n\nThis is TEMPORARY for development only!")) {
+        // Clear all storages
+        localStorage.clear();
+        sessionStorage.clear();
+
+        // Clear browser cache if possible (via meta tags - we'll add them temporarily)
+        if (performance && performance.clearResourceTimings) {
+          performance.clearResourceTimings();
+        }
+
+        // Show success message
+        alert("✅ Cache cleared! Page will reload in 1 second...");
+
+        // Force reload from server, not cache
+        setTimeout(() => {
+          window.location.reload(true);
+        }, 1000);
+      }
+    }
+  </script>
+</html>
