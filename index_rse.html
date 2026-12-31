@@ -1,242 +1,264 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stats Dashboard</title>
-    <style>
-      :root {
-        --bg: #0d1117;
-        --panel: #161b22;
-        --border: #30363d;
-        --accent: #f0b90b;
-        --text: #e6edf3;
-        --muted: #8b949e;
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: "Segoe UI", system-ui, sans-serif;
-        min-height: 100vh;
-      }
-      /* Top nav */
-      header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 32px;
-        height: 64px;
-        background: var(--panel);
-        border-bottom: 1px solid var(--border);
-      }
-      .logo {
-        font-weight: 800;
-        letter-spacing: 2px;
-        color: var(--accent);
-        font-size: 20px;
-      }
-      nav a {
-        color: var(--muted);
-        text-decoration: none;
-        margin-left: 28px;
-        font-size: 14px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-      nav a.active,
-      nav a:hover {
-        color: var(--accent);
-      }
 
-      /* Hero */
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stats Dashboard</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --accent: #f0b90b;
+      --text: #e6edf3;
+      --muted: #8b949e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Top nav */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 64px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--accent);
+      font-size: 20px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    nav a.active,
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      margin: 24px;
+      padding: 40px;
+      background: linear-gradient(120deg, #161b22, #1c2430);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 12px;
+      background: #222a35;
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+
+    .hero .tag {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero .rank {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 12px;
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    /* Stat cards */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin: 0 24px 24px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card .num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .card .label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 6px;
+    }
+
+    /* Table */
+    .panel {
+      margin: 0 24px 32px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .panel h2 {
+      padding: 16px 20px;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 12px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #1c2430;
+    }
+
+    @media (max-width: 600px) {
       .hero {
-        margin: 24px;
-        padding: 40px;
-        background: linear-gradient(120deg, #161b22, #1c2430);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        display: flex;
-        gap: 32px;
-        align-items: center;
-      }
-      .hero .avatar {
-        width: 140px;
-        height: 140px;
-        border-radius: 12px;
-        background: #222a35;
-        border: 1px dashed var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--muted);
-        font-size: 12px;
-        flex-shrink: 0;
-      }
-      .hero h1 {
-        font-size: 32px;
-        margin-bottom: 6px;
-      }
-      .hero .tag {
-        color: var(--muted);
-        font-size: 14px;
-      }
-      .hero .rank {
-        display: inline-block;
-        margin-top: 12px;
-        padding: 4px 12px;
-        background: var(--accent);
-        color: #000;
-        font-weight: 700;
-        border-radius: 20px;
-        font-size: 12px;
-      }
-
-      /* Stat cards */
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-        gap: 16px;
-        margin: 0 24px 24px;
-      }
-      .card {
-        background: var(--panel);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 20px;
+        flex-direction: column;
         text-align: center;
       }
-      .card .num {
-        font-size: 28px;
-        font-weight: 800;
-        color: var(--accent);
-      }
-      .card .label {
-        font-size: 12px;
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-top: 6px;
-      }
+    }
+  </style>
+</head>
 
-      /* Table */
-      .panel {
-        margin: 0 24px 32px;
-        background: var(--panel);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        overflow: hidden;
-      }
-      .panel h2 {
-        padding: 16px 20px;
-        font-size: 15px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        border-bottom: 1px solid var(--border);
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 14px;
-      }
-      th,
-      td {
-        padding: 12px 20px;
-        text-align: left;
-        border-bottom: 1px solid var(--border);
-      }
-      th {
-        color: var(--muted);
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-      tr:last-child td {
-        border-bottom: none;
-      }
-      tr:hover td {
-        background: #1c2430;
-      }
+<body>
+  <header>
+    <div class="logo">STATS//HUB</div>
+    <nav>
+      <a href="#" class="active">Overview</a>
+      <a href="#">Matches</a>
+      <a href="#">Leaderboard</a>
+      <a href="#">Profile</a>
+    </nav>
+  </header>
 
-      @media (max-width: 600px) {
-        .hero {
-          flex-direction: column;
-          text-align: center;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="logo">STATS//HUB</div>
-      <nav>
-        <a href="#" class="active">Overview</a>
-        <a href="#">Matches</a>
-        <a href="#">Leaderboard</a>
-        <a href="#">Profile</a>
-      </nav>
-    </header>
+  <section class="hero">
+    <div class="avatar">IMG</div>
+    <div>
+      <h1>PlayerName</h1>
+      <div class="tag">Last active 2 hours ago · Region: EU</div>
+      <span class="rank">DIAMOND III</span>
+    </div>
+  </section>
 
-    <section class="hero">
-      <div class="avatar">IMG</div>
-      <div>
-        <h1>PlayerName</h1>
-        <div class="tag">Last active 2 hours ago · Region: EU</div>
-        <span class="rank">DIAMOND III</span>
-      </div>
-    </section>
+  <section class="stats">
+    <div class="card">
+      <div class="num">1.42</div>
+      <div class="label">K/D Ratio</div>
+    </div>
+    <div class="card">
+      <div class="num">64%</div>
+      <div class="label">Win Rate</div>
+    </div>
+    <div class="card">
+      <div class="num">218</div>
+      <div class="label">Matches</div>
+    </div>
+    <div class="card">
+      <div class="num">3120</div>
+      <div class="label">Rating</div>
+    </div>
+  </section>
 
-    <section class="stats">
-      <div class="card">
-        <div class="num">1.42</div>
-        <div class="label">K/D Ratio</div>
-      </div>
-      <div class="card">
-        <div class="num">64%</div>
-        <div class="label">Win Rate</div>
-      </div>
-      <div class="card">
-        <div class="num">218</div>
-        <div class="label">Matches</div>
-      </div>
-      <div class="card">
-        <div class="num">3120</div>
-        <div class="label">Rating</div>
-      </div>
-    </section>
+  <section class="panel">
+    <h2>Recent Matches</h2>
+    <table>
+      <tr>
+        <th>Map</th>
+        <th>Result</th>
+        <th>Score</th>
+        <th>K/D</th>
+      </tr>
+      <tr>
+        <td>Placeholder Map</td>
+        <td style="color: #3fb950">Win</td>
+        <td>16-12</td>
+        <td>24/15</td>
+      </tr>
+      <tr>
+        <td>Placeholder Map</td>
+        <td style="color: #f85149">Loss</td>
+        <td>10-16</td>
+        <td>18/20</td>
+      </tr>
+      <tr>
+        <td>Placeholder Map</td>
+        <td style="color: #3fb950">Win</td>
+        <td>16-8</td>
+        <td>30/12</td>
+      </tr>
+    </table>
+  </section>
+</body>
 
-    <section class="panel">
-      <h2>Recent Matches</h2>
-      <table>
-        <tr>
-          <th>Map</th>
-          <th>Result</th>
-          <th>Score</th>
-          <th>K/D</th>
-        </tr>
-        <tr>
-          <td>Placeholder Map</td>
-          <td style="color: #3fb950">Win</td>
-          <td>16–12</td>
-          <td>24/15</td>
-        </tr>
-        <tr>
-          <td>Placeholder Map</td>
-          <td style="color: #f85149">Loss</td>
-          <td>10–16</td>
-          <td>18/20</td>
-        </tr>
-        <tr>
-          <td>Placeholder Map</td>
-          <td style="color: #3fb950">Win</td>
-          <td>16–8</td>
-          <td>30/12</td>
-        </tr>
-      </table>
-    </section>
-  </body>
 </html>
